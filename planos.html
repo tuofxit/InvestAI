@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça o InvestIA, nossos planos e como assinar.">
+  <title>InvestIA | Sobre e planos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand-nav">
+        <a class="logo" href="index.html">InvestIA</a>
+        <nav class="site-nav" aria-label="Principal">
+          <a class="site-nav-link" href="index.html">Início</a>
+          <a class="site-nav-link site-nav-link--current" href="planos.html" aria-current="page">Planos</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a class="btn-ghost btn-sm" href="index.html?checkout=1">Entrar ou criar conta</a>
+        <button id="themeTogglePlanos" type="button" class="btn-ghost btn-sm">Tema escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main main--plans">
+    <section class="plans-about surface surface-pad fade-up">
+      <p class="eyebrow">Sobre o site</p>
+      <h1 class="plans-title">InvestIA — educação e clareza em investimentos</h1>
+      <p class="plans-lead">
+        O InvestIA reúne consulta por perfil, universo de ativos, painel de mercado com dados públicos (cotações aproximadas em tempo quase real) e uma assistente só com conteúdo educativo.
+        <strong>Não somos instituição financeira</strong> e <strong>não damos recomendação de compra ou venda</strong> — o objetivo é ajudar você a entender conceitos e comparar ideias com mais confiança.
+      </p>
+      <ul class="plans-about-list">
+        <li>Análise ilustrativa de compatibilidade perfil × risco do ativo</li>
+        <li>Atualização frequente de câmbio, ações/ETFs de referência, cripto e notícias agregadas</li>
+        <li>Transparência: em modo demonstração, login e cadastro ficam apenas no seu navegador</li>
+      </ul>
+    </section>
+
+    <section class="fade-up fade-up-delay-1">
+      <h2 class="section-label plans-section-title">Planos para assinatura (demonstração)</h2>
+      <p class="section-hint plans-section-hint">
+        Ao escolher um plano você volta ao <strong>início</strong> para entrar ou criar conta. Depois abrimos o <strong>pagamento simulado</strong> e, por fim, o <a href="app.html">aplicativo</a> — sem cobrança real.
+      </p>
+      <div class="plans-grid">
+        <article class="plan-card">
+          <h3 class="plan-name">Essencial</h3>
+          <p class="plan-price"><span class="plan-currency">R$</span> 29<span class="plan-period">/mês</span></p>
+          <ul class="plan-features">
+            <li>Consulta e chips de atalho</li>
+            <li>Mercado com atualização frequente</li>
+            <li>Assistente educativa</li>
+          </ul>
+          <button type="button" class="btn-primary plan-cta" data-plan='{"id":"essencial","nome":"Essencial","precoMensal":29,"descricao":"Base educativa com mercado ao vivo."}'>Assinar Essencial</button>
+        </article>
+        <article class="plan-card plan-card--featured">
+          <span class="plan-badge">Mais escolhido</span>
+          <h3 class="plan-name">Pro</h3>
+          <p class="plan-price"><span class="plan-currency">R$</span> 59<span class="plan-period">/mês</span></p>
+          <ul class="plan-features">
+            <li>Tudo do Essencial</li>
+            <li>Universo completo Brasil + internacional</li>
+            <li>Destaques explicativos ampliados na análise</li>
+          </ul>
+          <button type="button" class="btn-primary plan-cta" data-plan='{"id":"pro","nome":"Pro","precoMensal":59,"descricao":"Para quem usa o site com frequência."}'>Assinar Pro</button>
+        </article>
+        <article class="plan-card">
+          <h3 class="plan-name">Equipes</h3>
+          <p class="plan-price"><span class="plan-currency">R$</span> 149<span class="plan-period">/mês</span></p>
+          <ul class="plan-features">
+            <li>Até 5 contas (simulado)</li>
+            <li>Prioridade em novidades</li>
+            <li>Exportação de telas (em produção)</li>
+          </ul>
+          <button type="button" class="btn-primary plan-cta" data-plan='{"id":"equipes","nome":"Equipes","precoMensal":149,"descricao":"Para famílias ou pequenos grupos."}'>Assinar Equipes</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PENDING_PLAN_KEY = "investia_pending_plan";
+
+    function escolherPlano(plan) {
+      try {
+        sessionStorage.setItem(PENDING_PLAN_KEY, JSON.stringify(plan));
+      } catch (e) {
+        alert("Não foi possível guardar o plano neste navegador.");
+        return;
+      }
+      window.location.href = "index.html?checkout=1";
+    }
+
+    document.querySelectorAll(".plan-cta").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const raw = btn.getAttribute("data-plan");
+        if (!raw) return;
+        try {
+          escolherPlano(JSON.parse(raw));
+        } catch (_) {
+          alert("Dados do plano inválidos.");
+        }
+      });
+    });
+
+    const temaSalvo = localStorage.getItem("investia-tema");
+    if (temaSalvo === "dark") {
+      document.body.classList.add("dark");
+    }
+    const tt = document.getElementById("themeTogglePlanos");
+    if (tt) {
+      tt.textContent = document.body.classList.contains("dark") ? "Tema claro" : "Tema escuro";
+      tt.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const escuro = document.body.classList.contains("dark");
+        localStorage.setItem("investia-tema", escuro ? "dark" : "light");
+        tt.textContent = escuro ? "Tema claro" : "Tema escuro";
+      });
+    }
+  </script>
+</body>
+</html>

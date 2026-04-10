@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pagamento simulado — InvestIA">
+  <title>InvestIA | Pagamento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand-nav">
+        <a class="logo" href="index.html">InvestIA</a>
+        <nav class="site-nav" aria-label="Principal">
+          <a class="site-nav-link" href="index.html">Início</a>
+          <a class="site-nav-link" href="planos.html">Planos</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <a class="btn-text" href="app.html">Abrir aplicativo</a>
+        <button id="themeTogglePay" type="button" class="btn-ghost btn-sm">Tema escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main main--pay">
+    <section class="surface surface-pad pay-card fade-up">
+      <h1 class="pay-title">Pagamento (simulado)</h1>
+      <p id="payLead" class="section-hint pay-lead">Carregando…</p>
+      <div id="payError" class="auth-alert is-hidden" role="alert"></div>
+
+      <div id="payFormWrap" class="pay-form-wrap is-hidden">
+        <div class="pay-summary" id="paySummary"></div>
+        <form id="payForm" class="pay-form">
+          <label class="field-label" for="payNome">Nome no cartão</label>
+          <input class="input" id="payNome" name="nome" type="text" autocomplete="cc-name" placeholder="Como impresso no cartão">
+          <label class="field-label" for="payCard">Número do cartão (fictício)</label>
+          <input class="input" id="payCard" name="card" type="text" inputmode="numeric" placeholder="0000 0000 0000 0000" maxlength="19">
+          <div class="pay-row">
+            <div>
+              <label class="field-label" for="payExp">Validade</label>
+              <input class="input" id="payExp" name="exp" type="text" placeholder="MM/AA" maxlength="5">
+            </div>
+            <div>
+              <label class="field-label" for="payCvv">CVV</label>
+              <input class="input" id="payCvv" name="cvv" type="password" maxlength="4" placeholder="•••">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary pay-submit">Confirmar assinatura (demo)</button>
+        </form>
+        <p class="pay-footnote">Nenhum dado é enviado a um servidor — esta página só demonstra o fluxo após o login.</p>
+      </div>
+
+      <div id="paySuccess" class="pay-success is-hidden">
+        <p class="pay-success-title">Tudo certo (demonstração)</p>
+        <p class="section-hint">Sua assinatura foi registrada apenas neste navegador. Em um produto real, aqui viria o gateway de pagamento e e-mail de confirmação.</p>
+        <a href="app.html" class="btn-primary">Entrar no aplicativo</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const AUTH_SESSION_KEY = "investia_session";
+    const PENDING_PLAN_KEY = "investia_pending_plan";
+    const SUBS_KEY = "investia_subs_v1";
+    const AUTH_SESSION_MS = 24 * 60 * 60 * 1000;
+
+    function gravarAssinaturaLocal(email, plan) {
+      if (!email || !plan || !plan.id) return;
+      let o = {};
+      try {
+        o = JSON.parse(localStorage.getItem(SUBS_KEY) || "{}") || {};
+      } catch {
+        o = {};
+      }
+      o[email] = { id: plan.id, nome: plan.nome, precoMensal: plan.precoMensal, descricao: plan.descricao || "", at: Date.now() };
+      localStorage.setItem(SUBS_KEY, JSON.stringify(o));
+    }
+
+    function getSession() {
+      const raw = sessionStorage.getItem(AUTH_SESSION_KEY);
+      if (!raw) return null;
+      try {
+        const s = JSON.parse(raw);
+        if (Date.now() - s.at > AUTH_SESSION_MS) {
+          sessionStorage.removeItem(AUTH_SESSION_KEY);
+          return null;
+        }
+        return s;
+      } catch {
+        return null;
+      }
+    }
+
+    const sess = getSession();
+    const planRaw = sessionStorage.getItem(PENDING_PLAN_KEY);
+    const errEl = document.getElementById("payError");
+    const lead = document.getElementById("payLead");
+    const formWrap = document.getElementById("payFormWrap");
+    const summary = document.getElementById("paySummary");
+
+    function showErr(msg) {
+      lead.textContent = "";
+      errEl.textContent = msg;
+      errEl.classList.remove("is-hidden");
+    }
+
+    if (!sess) {
+      showErr("Você precisa entrar na sua conta primeiro.");
+      lead.innerHTML = '<a href="index.html?checkout=1">Ir para login</a>';
+    } else if (!planRaw) {
+      showErr("Nenhum plano selecionado.");
+      lead.innerHTML = '<a href="planos.html">Ver planos</a>';
+    } else {
+      let plan;
+      try {
+        plan = JSON.parse(planRaw);
+      } catch {
+        plan = null;
+      }
+      if (!plan || !plan.nome) {
+        showErr("Plano inválido ou corrompido.");
+        lead.innerHTML = '<a href="planos.html">Escolher de novo</a>';
+      } else {
+        lead.textContent =
+          "Olá, " +
+          sess.email +
+          ". Revise o plano e confirme — é apenas uma simulação visual.";
+        errEl.classList.add("is-hidden");
+        summary.innerHTML =
+          "<h2 class=\"plan-name\">Plano " +
+          plan.nome +
+          "</h2>" +
+          "<p class=\"plan-price\"><span class=\"plan-currency\">R$</span> " +
+          Number(plan.precoMensal).toFixed(2) +
+          "<span class=\"plan-period\">/mês</span></p>" +
+          (plan.descricao ? "<p class=\"section-hint\">" + plan.descricao + "</p>" : "");
+        formWrap.classList.remove("is-hidden");
+      }
+    }
+
+    document.getElementById("payForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const s = getSession();
+      const raw = sessionStorage.getItem(PENDING_PLAN_KEY);
+      let pl = null;
+      if (raw) {
+        try {
+          pl = JSON.parse(raw);
+        } catch {
+          pl = null;
+        }
+      }
+      if (s && pl && pl.id) gravarAssinaturaLocal(s.email, pl);
+      sessionStorage.removeItem(PENDING_PLAN_KEY);
+      formWrap.classList.add("is-hidden");
+      document.getElementById("paySuccess").classList.remove("is-hidden");
+      lead.textContent = "";
+    });
+
+    const temaSalvo = localStorage.getItem("investia-tema");
+    if (temaSalvo === "dark") document.body.classList.add("dark");
+    const tp = document.getElementById("themeTogglePay");
+    if (tp) {
+      tp.textContent = document.body.classList.contains("dark") ? "Tema claro" : "Tema escuro";
+      tp.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
+        const escuro = document.body.classList.contains("dark");
+        localStorage.setItem("investia-tema", escuro ? "dark" : "light");
+        tp.textContent = escuro ? "Tema claro" : "Tema escuro";
+      });
+    }
+  </script>
+</body>
+</html>

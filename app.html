@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InvestIA — consulta, mercado e assistente educativa (área logada).">
+  <title>InvestIA | Aplicativo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand-nav">
+        <a class="logo" href="index.html">InvestIA</a>
+        <nav class="site-nav" aria-label="Principal">
+          <a class="site-nav-link" href="index.html">Início</a>
+          <a class="site-nav-link" href="planos.html">Planos</a>
+          <a class="site-nav-link site-nav-link--current" href="app.html" aria-current="page">Aplicativo</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <span id="userLabel" class="user-label is-hidden" aria-live="polite"></span>
+        <button type="button" id="btnLogin" class="btn-ghost btn-sm">Entrar</button>
+        <button type="button" id="btnLogout" class="btn-text is-hidden">Sair</button>
+        <button id="themeToggle" type="button" class="btn-ghost btn-sm">Tema escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="adminPanel" class="surface surface-pad admin-panel is-hidden fade-up" aria-label="Área administrador">
+      <h2 class="section-label">Área administrador (demonstração)</h2>
+      <p class="section-hint">Visível apenas para a conta administrativa. Tudo roda no seu navegador — não há servidor.</p>
+      <ul class="admin-stats" id="adminStats"></ul>
+      <div class="admin-actions">
+        <a href="planos.html" class="btn-secondary">Página de planos</a>
+        <a href="pagamento.html" class="btn-text">Checkout (se houver plano pendente)</a>
+      </div>
+    </section>
+
+    <section class="hero fade-up">
+      <p class="eyebrow">Área logada · Base educativa</p>
+      <h1 class="hero-title">Consulta, mercado e gráficos</h1>
+      <p class="hero-lead">Use a busca e o universo de ativos, acompanhe cotações em tempo quase real e abra a assistente para tirar dúvidas sobre <strong>como funcionam</strong> os produtos — sem recomendação de compra ou venda.</p>
+    </section>
+
+    <section class="surface surface-pad analyze-block fade-up fade-up-delay-1">
+      <h2 class="section-label">Consulta</h2>
+      <p class="section-hint">Busque por nome ou ticker. Dica: sem acentos costuma funcionar melhor.</p>
+      <div class="form-row">
+        <input id="investment" class="input" type="search" placeholder="Ex.: tesouro selic, PETR4, BOVA11…" autocomplete="off">
+        <select id="profile" class="select">
+          <option value="conservador">Conservador</option>
+          <option value="moderado">Moderado</option>
+          <option value="arrojado">Arrojado</option>
+        </select>
+        <button type="button" class="btn-primary" id="btnAnalyze">Analisar</button>
+      </div>
+      <div class="consulta-extra">
+        <button type="button" class="btn-secondary" id="btnOpenUniverse" aria-expanded="false" aria-controls="modalUniverse">
+          Abrir universo de ativos
+        </button>
+        <span class="consulta-extra-hint">Grade completa em uma janela acima do conteúdo</span>
+      </div>
+      <p id="syncStatus" class="sync-line">— · Busca manual</p>
+      <div class="chips-row" id="suggestions"></div>
+    </section>
+
+    <section class="surface surface-pad chart-block chart-block--tv fade-up fade-up-delay-2">
+      <div class="chart-tv-head">
+        <div class="chart-tv-head-text">
+          <h2 class="section-label">Risco × perfil</h2>
+          <p class="chart-caption chart-caption--tv">Curva <strong>educativa</strong> da intensidade (0–100) frente à tolerância do perfil — estilo painel de cotações. Troque o período abaixo; não é preço de mercado nem recomendação.</p>
+        </div>
+        <div class="chart-tv-meta" id="chartTvMeta" aria-live="polite"></div>
+      </div>
+      <div id="riskDetailPanel" class="risk-detail-panel">
+        <p class="section-hint" style="margin:0;">Faça uma análise na consulta para ver risco estrutural, ajuste ao vivo e leitura do gap.</p>
+      </div>
+      <div class="chart-tv-plot">
+        <div class="chart-tv-watermark">InvestIA</div>
+        <div class="chart-canvas-wrap chart-canvas-wrap--line">
+          <canvas id="chart" height="280" aria-label="Gráfico risco versus perfil"></canvas>
+        </div>
+      </div>
+      <div class="chart-bars-legend" id="chartLegendMeta" aria-hidden="true"></div>
+      <div class="chart-tv-toolbar" id="chartTvToolbar" role="toolbar" aria-label="Período do gráfico"></div>
+    </section>
+
+    <section class="surface surface-pad live-block fade-up fade-up-delay-2">
+      <div class="live-head">
+        <h2 class="section-label">Mercado &amp; notícias</h2>
+        <p id="liveStatus" class="live-status">Carregando dados…</p>
+      </div>
+      <p class="section-hint live-hint">Cotações e câmbio atualizados automaticamente a cada ~22s — <strong>clique</strong> em um ativo para abrir a fonte. No <strong>Universo de ativos</strong>, cada linha mostra cotação quando a API disponibiliza. Notícias em <strong>3 destaques</strong> (troca lenta); use <strong>Ver mais</strong> e o link da matéria.</p>
+      <div id="liveTickers" class="live-tickers" aria-live="polite"></div>
+      <p id="newsFeedMeta" class="news-feed-meta"></p>
+      <div id="newsFeed" class="news-feed" aria-live="polite"></div>
+    </section>
+
+    <div class="layout-split fade-up fade-up-delay-2">
+      <div class="layout-main">
+        <section id="result" class="surface surface-pad result-card">
+          <p class="result-empty">Selecione um investimento para ver o detalhe da análise.</p>
+        </section>
+      </div>
+
+      <aside class="layout-aside">
+        <div class="aside-sticky">
+          <section class="surface surface-pad">
+            <h2 class="section-label">Carteira sugerida</h2>
+            <p class="section-hint">Alocação ilustrativa por perfil + ativo em foco.</p>
+            <div id="allocationResult" class="mini-grid"></div>
+          </section>
+
+          <section class="surface surface-pad ticker-stack">
+            <div class="ticker-head">
+              <h2 class="section-label">Sinais</h2>
+              <button type="button" id="refreshBalloons" class="btn-text">Atualizar</button>
+            </div>
+            <div id="bestSellerBalloon" class="signal"></div>
+            <div id="newLaunchBalloon" class="signal signal-alt"></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="modalUniverse" class="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" id="modalUniverseBackdrop" tabindex="-1"></div>
+    <div class="modal-panel modal-panel--from-top" role="dialog" aria-modal="true" aria-labelledby="modalUniverseTitle">
+      <div class="modal-toolbar">
+        <h2 id="modalUniverseTitle" class="modal-title">Universo de ativos</h2>
+        <button type="button" class="btn-icon" id="modalUniverseClose" aria-label="Fechar janela">Fechar</button>
+      </div>
+      <p class="modal-sub">Clique em um item para analisar. Aba <strong>Exterior</strong> inclui ativos listados nos EUA (via BDR/ETF onde aplicável) — útil para diversificação internacional.</p>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab is-active" id="tabBrasil" role="tab" aria-selected="true">Brasil</button>
+        <button type="button" class="modal-tab" id="tabExterior" role="tab" aria-selected="false">Internacional</button>
+      </div>
+      <div id="watchlist" class="asset-grid modal-asset-grid"></div>
+    </div>
+  </div>
+
+  <div id="modalAuth" class="modal modal--center" hidden aria-hidden="true">
+    <div class="modal-backdrop" id="modalAuthBackdrop" tabindex="-1"></div>
+    <div class="modal-panel modal-panel--auth" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+      <div class="modal-toolbar">
+        <h2 id="modalAuthTitle" class="modal-title">Acesso</h2>
+        <button type="button" class="btn-icon" id="modalAuthClose" aria-label="Fechar">Fechar</button>
+      </div>
+      <p class="modal-sub auth-disclaimer">Demonstração: dados ficam só no seu navegador. Para produção use servidor com HTTPS e banco real.</p>
+      <div id="authAlert" class="auth-alert is-hidden" role="alert"></div>
+      <form id="formLogin" class="auth-form" autocomplete="on">
+        <label class="field-label" for="authEmail">E-mail ou usuário</label>
+        <input class="input" id="authEmail" name="email" type="text" required autocomplete="username" placeholder="seu@email.com ou admin">
+        <label class="field-label" for="authPassword">Senha</label>
+        <input class="input" id="authPassword" name="password" type="password" required minlength="1" autocomplete="current-password">
+        <div id="registerFields" class="register-fields is-hidden">
+          <label class="field-label" for="authPassword2">Confirmar senha</label>
+          <input class="input" id="authPassword2" type="password" autocomplete="new-password" minlength="8">
+        </div>
+        <button type="submit" class="btn-primary auth-submit" id="authSubmit">Entrar</button>
+      </form>
+      <button type="button" class="btn-text auth-toggle" id="authToggleRegister">Criar conta</button>
+    </div>
+  </div>
+
+  <button type="button" class="fab-assistant pulse-soft" id="fabAssistant" aria-expanded="false" aria-controls="assistantPanel" title="Assistente educativa">
+    <span class="fab-assistant-inner">IA</span>
+  </button>
+  <aside id="assistantPanel" class="assistant-panel is-hidden" aria-hidden="true" aria-label="Assistente InvestIA">
+    <div class="assistant-head">
+      <div>
+        <strong class="assistant-name">InvestIA</strong>
+        <p class="assistant-tag">Explica conceitos — não recomenda compra</p>
+      </div>
+      <button type="button" class="btn-icon" id="assistantClose" aria-label="Fechar assistente">Fechar</button>
+    </div>
+    <div id="assistantMessages" class="assistant-messages"></div>
+    <form id="assistantForm" class="assistant-form">
+      <input id="assistantInput" class="input assistant-input" type="text" placeholder="Ex.: o que é tesouro IPCA? Como funciona BOVA11?" autocomplete="off">
+      <button type="submit" class="btn-primary assistant-send">Enviar</button>
+    </form>
+  </aside>
+
+  <script>window.INVESTIA_PAGE = "app";</script>
+  <script src="js/app.js"></script>
+</body>
+</html>

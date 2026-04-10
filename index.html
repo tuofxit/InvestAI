@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="InvestIA — entenda investimentos com clareza. Escolha um plano e crie sua conta para acessar o aplicativo.">
+  <title>InvestIA | Bem-vindo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="header-brand-nav">
+        <a class="logo" href="index.html">InvestIA</a>
+        <nav class="site-nav" aria-label="Principal">
+          <a class="site-nav-link site-nav-link--current" href="index.html" aria-current="page">Início</a>
+          <a class="site-nav-link" href="planos.html">Planos</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <span id="userLabel" class="user-label is-hidden" aria-live="polite"></span>
+        <button type="button" id="btnLogin" class="btn-ghost btn-sm">Entrar</button>
+        <button type="button" id="btnLogout" class="btn-text is-hidden">Sair</button>
+        <button id="themeToggle" type="button" class="btn-ghost btn-sm">Tema escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main main--landing">
+    <div id="landingBanner" class="landing-banner auth-alert is-hidden" role="status" aria-live="polite"></div>
+
+    <section class="landing-hero fade-up">
+      <p class="eyebrow">Educação financeira · Sem recomendação de investimento</p>
+      <h1 class="landing-title">Antes de investir, entenda o que você está comprando</h1>
+      <p class="landing-lead">
+        O <strong>InvestIA</strong> não é banco nem corretora. Somos uma ferramenta <strong>educativa</strong>: consulta por perfil, textos que explicam cada tipo de produto, mercado com dados públicos (cotações aproximadas) e uma assistente que descreve <strong>como funcionam</strong> os investimentos — <strong>sem dizer se você deve comprar</strong>.
+      </p>
+      <p class="landing-lead landing-lead--secondary">
+        Para usar a consulta, os gráficos, o universo de ativos e a IA educativa, você escolhe um plano, <strong>cria uma conta</strong> e conclui uma <strong>ativação simulada</strong> (pagamento demo no navegador). Assim você vê o fluxo completo como em um produto real.
+      </p>
+      <div class="landing-cta-row">
+        <a href="#planos-landing" class="btn-primary">Ver planos e começar</a>
+        <a href="#" id="btnIrApp" class="btn-secondary">Já tenho assinatura — abrir aplicativo</a>
+      </div>
+    </section>
+
+    <section class="surface surface-pad landing-steps fade-up fade-up-delay-1">
+      <h2 class="section-label landing-section-title">Como funciona</h2>
+      <ol class="landing-steps-list">
+        <li><strong>1.</strong> Leia sobre o site e escolha um plano abaixo (demonstração).</li>
+        <li><strong>2.</strong> Crie sua conta com e-mail e senha — os dados ficam só neste navegador (protótipo).</li>
+        <li><strong>3.</strong> Conclua a tela de <strong>pagamento simulado</strong> para registrar o plano localmente.</li>
+        <li><strong>4.</strong> Acesse o <a href="app.html">aplicativo</a> com consulta, mercado ao vivo e assistente educativa.</li>
+      </ol>
+      <p class="section-hint landing-disclaimer">
+        Conteúdo educativo. Não constitui recomendação de investimento, consultoria financeira nem oferta de produtos da InvestIA.
+      </p>
+    </section>
+
+    <section id="planos-landing" class="fade-up fade-up-delay-2">
+      <h2 class="section-label plans-section-title">Escolha seu plano</h2>
+      <p class="section-hint plans-section-hint">
+        Toque em <strong>Começar com este plano</strong> para abrir o cadastro. Depois você será direcionado ao pagamento (demo) e, em seguida, ao aplicativo.
+        <a href="planos.html">Ver página detalhada de planos</a>
+      </p>
+      <div class="plans-grid">
+        <article class="plan-card">
+          <h3 class="plan-name">Essencial</h3>
+          <p class="plan-price"><span class="plan-currency">R$</span> 29<span class="plan-period">/mês</span></p>
+          <ul class="plan-features">
+            <li>Consulta e atalhos de ativos</li>
+            <li>Mercado com atualização frequente</li>
+            <li>Assistente explicativa</li>
+          </ul>
+          <button type="button" class="btn-primary plan-cta" data-landing-plan='{"id":"essencial","nome":"Essencial","precoMensal":29,"descricao":"Base educativa com mercado ao vivo."}'>Começar com Essencial</button>
+        </article>
+        <article class="plan-card plan-card--featured">
+          <span class="plan-badge">Mais completo</span>
+          <h3 class="plan-name">Pro</h3>
+          <p class="plan-price"><span class="plan-currency">R$</span> 59<span class="plan-period">/mês</span></p>
+          <ul class="plan-features">
+            <li>Tudo do Essencial</li>
+            <li>Universo Brasil + internacional</li>
+            <li>Textos explicativos ampliados na análise</li>
+          </ul>
+          <button type="button" class="btn-primary plan-cta" data-landing-plan='{"id":"pro","nome":"Pro","precoMensal":59,"descricao":"Para quem usa o site com frequência."}'>Começar com Pro</button>
+        </article>
+        <article class="plan-card">
+          <h3 class="plan-name">Equipes</h3>
+          <p class="plan-price"><span class="plan-currency">R$</span> 149<span class="plan-period">/mês</span></p>
+          <ul class="plan-features">
+            <li>Até 5 contas (simulado)</li>
+            <li>Prioridade em novidades</li>
+            <li>Recursos em evolução</li>
+          </ul>
+          <button type="button" class="btn-primary plan-cta" data-landing-plan='{"id":"equipes","nome":"Equipes","precoMensal":149,"descricao":"Para famílias ou pequenos grupos."}'>Começar com Equipes</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="modalAuth" class="modal modal--center" hidden aria-hidden="true">
+    <div class="modal-backdrop" id="modalAuthBackdrop" tabindex="-1"></div>
+    <div class="modal-panel modal-panel--auth" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+      <div class="modal-toolbar">
+        <h2 id="modalAuthTitle" class="modal-title">Acesso</h2>
+        <button type="button" class="btn-icon" id="modalAuthClose" aria-label="Fechar">Fechar</button>
+      </div>
+      <p class="modal-sub auth-disclaimer">Demonstração: dados ficam só no seu navegador.</p>
+      <div id="authAlert" class="auth-alert is-hidden" role="alert"></div>
+      <form id="formLogin" class="auth-form" autocomplete="on">
+        <label class="field-label" for="authEmail">E-mail ou usuário</label>
+        <input class="input" id="authEmail" name="email" type="text" required autocomplete="username" placeholder="seu@email.com ou admin">
+        <label class="field-label" for="authPassword">Senha</label>
+        <input class="input" id="authPassword" name="password" type="password" required minlength="1" autocomplete="current-password">
+        <div id="registerFields" class="register-fields is-hidden">
+          <label class="field-label" for="authPassword2">Confirmar senha</label>
+          <input class="input" id="authPassword2" type="password" autocomplete="new-password" minlength="8">
+        </div>
+        <button type="submit" class="btn-primary auth-submit" id="authSubmit">Entrar</button>
+      </form>
+      <button type="button" class="btn-text auth-toggle" id="authToggleRegister">Criar conta</button>
+    </div>
+  </div>
+
+  <script>window.INVESTIA_PAGE = "landing";</script>
+  <script src="js/app.js"></script>
+</body>
+</html>
