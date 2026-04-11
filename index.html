@@ -16,8 +16,8 @@
       <div class="header-brand-nav">
         <a class="logo" href="index.html">InvestIA</a>
         <nav class="site-nav" aria-label="Principal">
-          <a class="site-nav-link site-nav-link--current" href="index.html" aria-current="page">Início</a>
-          <a class="site-nav-link" href="planos.html">Planos</a>
+          <a class="site-nav-link site-nav-link--current" href="#inicio-landing" id="navLandingInicio" aria-current="page">Início</a>
+          <a class="site-nav-link" href="#planos-landing" id="navLandingPlanos">Planos</a>
         </nav>
       </div>
       <div class="header-actions">
@@ -32,35 +32,75 @@
   <main class="main main--landing">
     <div id="landingBanner" class="landing-banner auth-alert is-hidden" role="status" aria-live="polite"></div>
 
-    <section class="landing-hero fade-up">
-      <p class="eyebrow">Educação financeira · Sem recomendação de investimento</p>
-      <h1 class="landing-title">Antes de investir, entenda o que você está comprando</h1>
-      <p class="landing-lead">
-        O <strong>InvestIA</strong> não é banco nem corretora. Somos uma ferramenta <strong>educativa</strong>: consulta por perfil, textos que explicam cada tipo de produto, mercado com dados públicos (cotações aproximadas) e uma assistente que descreve <strong>como funcionam</strong> os investimentos — <strong>sem dizer se você deve comprar</strong>.
-      </p>
-      <p class="landing-lead landing-lead--secondary">
-        Para usar a consulta, os gráficos, o universo de ativos e a IA educativa, você escolhe um plano, <strong>cria uma conta</strong> e conclui uma <strong>ativação simulada</strong> (pagamento demo no navegador). Assim você vê o fluxo completo como em um produto real.
-      </p>
-      <div class="landing-cta-row">
-        <a href="#planos-landing" class="btn-primary">Ver planos e começar</a>
-        <a href="#" id="btnIrApp" class="btn-secondary">Já tenho assinatura — abrir aplicativo</a>
+    <div id="inicio-landing" class="landing-intro">
+      <section class="landing-hero-split fade-up">
+        <div class="landing-hero-copy">
+          <p class="eyebrow">Educação financeira · Sem recomendação de investimento</p>
+          <h1 class="landing-title">Antes de investir, entenda o que você está comprando</h1>
+          <p class="landing-lead">
+            O <strong>InvestIA</strong> não é banco nem corretora. Somos uma ferramenta <strong>educativa</strong>: consulta por perfil, textos que explicam cada tipo de produto, mercado com dados públicos (cotações aproximadas) e uma assistente que descreve <strong>como funcionam</strong> os investimentos — <strong>sem dizer se você deve comprar</strong>.
+          </p>
+          <p class="landing-lead landing-lead--secondary">
+            Para usar a consulta, os gráficos, o universo de ativos e a IA educativa, você escolhe um plano, <strong>cria uma conta</strong> e conclui uma <strong>ativação simulada</strong> (pagamento demo no navegador). Assim você vê o fluxo completo como em um produto real.
+          </p>
+          <div class="landing-cta-row">
+            <a href="#planos-landing" class="btn-primary">Ver planos e começar</a>
+            <a href="#" id="btnIrApp" class="btn-secondary">Já tenho assinatura — abrir aplicativo</a>
+          </div>
+        </div>
+        <figure class="landing-chart-card" aria-label="Gráfico ilustrativo de evolução de patrimônio">
+          <div class="landing-chart-head">
+            <span class="landing-chart-title">Patrimônio ilustrativo</span>
+            <span class="landing-chart-badge">12 meses · fictício</span>
+          </div>
+          <svg class="landing-chart-svg" viewBox="0 0 400 200" role="img" aria-hidden="true">
+            <line class="landing-chart-axis" x1="40" y1="28" x2="40" y2="168" stroke-width="1"/>
+            <line class="landing-chart-axis" x1="40" y1="168" x2="372" y2="168" stroke-width="1"/>
+            <text class="landing-chart-label" x="44" y="22" font-size="10" font-family="system-ui,sans-serif">Valor (R$ mil)</text>
+            <path class="landing-chart-area" d="M40 168 L40 142 L72 138 L104 145 L136 128 L168 132 L200 108 L232 115 L264 92 L296 98 L328 78 L360 82 L372 76 L372 168 Z"/>
+            <path class="landing-chart-line" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M40 142 L72 138 L104 145 L136 128 L168 132 L200 108 L232 115 L264 92 L296 98 L328 78 L360 82 L372 76"/>
+            <text class="landing-chart-tick" x="40" y="182" font-size="9" font-family="system-ui,sans-serif">Jan</text>
+            <text class="landing-chart-tick" x="120" y="182" font-size="9" font-family="system-ui,sans-serif">Abr</text>
+            <text class="landing-chart-tick" x="200" y="182" font-size="9" font-family="system-ui,sans-serif">Jul</text>
+            <text class="landing-chart-tick" x="280" y="182" font-size="9" font-family="system-ui,sans-serif">Out</text>
+            <text class="landing-chart-tick" x="340" y="182" font-size="9" font-family="system-ui,sans-serif">Dez</text>
+          </svg>
+          <figcaption class="landing-chart-caption">Curva apenas visual — não é cotação nem promessa de retorno. Serve para lembrar que investir costuma ser um processo de longo prazo, com oscilações.</figcaption>
+        </figure>
+      </section>
+
+      <div class="landing-edu-grid" aria-label="Conceitos básicos">
+        <article class="landing-edu-card">
+          <h3 class="landing-edu-card-title">Risco e retorno</h3>
+          <p class="landing-edu-card-text">Em geral, mais retorno potencial vem com mais oscilação. Reserva de emergência costuma ficar em produtos mais estáveis.</p>
+        </article>
+        <article class="landing-edu-card">
+          <h3 class="landing-edu-card-title">Prazo</h3>
+          <p class="landing-edu-card-text">Quanto antes você precisa do dinheiro, menos sentido tem assumir volatilidade alta. Alinhe o vencimento ao seu objetivo.</p>
+        </article>
+        <article class="landing-edu-card">
+          <h3 class="landing-edu-card-title">Diversificação</h3>
+          <p class="landing-edu-card-text">Espalhar entre classes (renda fixa, bolsa, etc.) ajuda a não depender de um único resultado — sem eliminar risco total.</p>
+        </article>
       </div>
-    </section>
 
-    <section class="surface surface-pad landing-steps fade-up fade-up-delay-1">
-      <h2 class="section-label landing-section-title">Como funciona</h2>
-      <ol class="landing-steps-list">
-        <li><strong>1.</strong> Leia sobre o site e escolha um plano abaixo (demonstração).</li>
-        <li><strong>2.</strong> Crie sua conta com e-mail e senha — os dados ficam só neste navegador (protótipo).</li>
-        <li><strong>3.</strong> Conclua a tela de <strong>pagamento simulado</strong> para registrar o plano localmente.</li>
-        <li><strong>4.</strong> Acesse o <a href="app.html">aplicativo</a> com consulta, mercado ao vivo e assistente educativa.</li>
-      </ol>
-      <p class="section-hint landing-disclaimer">
-        Conteúdo educativo. Não constitui recomendação de investimento, consultoria financeira nem oferta de produtos da InvestIA.
-      </p>
-    </section>
+      <section class="surface surface-pad landing-steps fade-up fade-up-delay-1">
+        <h2 class="section-label landing-section-title">Como funciona</h2>
+        <ol class="landing-steps-list">
+          <li><strong>1.</strong> Leia sobre o site e <a href="#planos-landing">escolha um plano</a> na sequência (demonstração).</li>
+          <li><strong>2.</strong> Crie sua conta com e-mail e senha — os dados ficam só neste navegador (protótipo).</li>
+          <li><strong>3.</strong> Conclua a tela de <strong>pagamento simulado</strong> para registrar o plano localmente.</li>
+          <li><strong>4.</strong> Acesse o <a href="app.html">aplicativo</a> com consulta, mercado ao vivo e assistente educativa.</li>
+        </ol>
+        <p class="section-hint landing-disclaimer">
+          Conteúdo educativo. Não constitui recomendação de investimento, consultoria financeira nem oferta de produtos da InvestIA.
+        </p>
+      </section>
 
-    <section id="planos-landing" class="fade-up fade-up-delay-2">
+      <p class="landing-scroll-hint" aria-hidden="true"><span>Continue para os planos</span></p>
+    </div>
+
+    <section id="planos-landing" class="landing-plans-view fade-up fade-up-delay-2">
       <h2 class="section-label plans-section-title">Escolha seu plano</h2>
       <p class="section-hint plans-section-hint">
         Toque em <strong>Começar com este plano</strong> para abrir o cadastro. Depois você será direcionado ao pagamento (demo) e, em seguida, ao aplicativo.

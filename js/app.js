@@ -2078,6 +2078,36 @@ function initLandingPlanosEAlertas(){
       }
     });
   }
+  initLandingScrollNav();
+}
+
+/** Destaca “Planos” no menu ao rolar até a seção — sensação próxima a trocar de aba. */
+function initLandingScrollNav(){
+  const planos = document.getElementById("planos-landing");
+  const linkInicio = document.getElementById("navLandingInicio");
+  const linkPlanos = document.getElementById("navLandingPlanos");
+  if (!planos || !linkInicio || !linkPlanos) return;
+  function setActive(inPlans){
+    linkInicio.classList.toggle("site-nav-link--current", !inPlans);
+    linkPlanos.classList.toggle("site-nav-link--current", inPlans);
+    if (inPlans) {
+      linkInicio.removeAttribute("aria-current");
+      linkPlanos.setAttribute("aria-current", "page");
+    } else {
+      linkInicio.setAttribute("aria-current", "page");
+      linkPlanos.removeAttribute("aria-current");
+    }
+  }
+  function update(){
+    const rect = planos.getBoundingClientRect();
+    const trigger = window.innerHeight * 0.36;
+    const inPlans = rect.top < trigger && rect.bottom > 72;
+    setActive(inPlans);
+  }
+  const onScroll = () => window.requestAnimationFrame(update);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
 }
 
 aplicarTemaSalvoGlobal();

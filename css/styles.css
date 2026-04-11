@@ -23,6 +23,8 @@
 
 html {
   -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
 }
 
 body {
@@ -1947,4 +1949,340 @@ body.dark .asset-live-pill--down {
 .landing-disclaimer {
   text-align: center;
   margin-bottom: 0 !important;
+}
+
+/* Landing — bloco inicial + gráfico + rolagem para planos */
+.landing-intro {
+  width: 100%;
+  min-height: min(92vh, 920px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 8px;
+}
+
+.landing-hero-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+  text-align: left;
+}
+
+.landing-hero-copy .landing-title {
+  text-align: left;
+}
+
+.landing-hero-copy .landing-cta-row {
+  justify-content: flex-start;
+}
+
+@media (min-width: 880px) {
+  .landing-hero-split {
+    grid-template-columns: minmax(280px, 1fr) minmax(300px, 420px);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 879px) {
+  .landing-hero-split {
+    text-align: center;
+  }
+
+  .landing-hero-copy .landing-title,
+  .landing-hero-copy .landing-lead {
+    text-align: center;
+  }
+
+  .landing-hero-copy .landing-cta-row {
+    justify-content: center;
+  }
+}
+
+.landing-chart-card {
+  margin: 0;
+  padding: 16px 18px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.landing-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.landing-chart-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.landing-chart-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.landing-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.landing-chart-axis {
+  stroke: var(--line-strong);
+}
+
+.landing-chart-label,
+.landing-chart-tick {
+  fill: var(--muted);
+}
+
+.landing-chart-area {
+  fill: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.landing-chart-line {
+  stroke: var(--text);
+}
+
+.landing-chart-caption {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.landing-edu-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .landing-edu-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+}
+
+.landing-edu-card {
+  margin: 0;
+  padding: 14px 16px;
+  background: color-mix(in srgb, var(--surface) 85%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.landing-edu-card-title {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.landing-edu-card-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.landing-scroll-hint {
+  margin: 0;
+  padding: 12px 0 28px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.landing-scroll-hint span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.landing-scroll-hint span::after {
+  content: "";
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--line-strong), transparent);
+  opacity: 0.85;
+}
+
+.landing-plans-view {
+  padding-top: 20px;
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
+/* Aplicativo — layout mais compacto */
+.main.main--app {
+  max-width: 1120px;
+  padding: 24px 20px 64px;
+}
+
+.main.main--app > * {
+  max-width: 1100px;
+}
+
+.main.main--app .surface-pad {
+  padding: 18px 20px;
+}
+
+.main.main--app .hero {
+  max-width: none;
+}
+
+.app-cluster {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 960px) {
+  .app-cluster {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+
+  .app-hero-mini {
+    text-align: left;
+    margin-bottom: 0;
+    margin-left: 0;
+    margin-right: 0;
+    padding-right: 8px;
+  }
+
+  .app-hero-mini .hero-lead {
+    max-width: none;
+  }
+}
+
+.app-hero-mini .hero-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.app-hero-mini .hero-lead {
+  font-size: 0.95rem;
+}
+
+.app-analyze-tight .section-label {
+  margin-top: 0;
+}
+
+.app-analyze-tight {
+  margin-bottom: 0;
+}
+
+.analyze-block.app-analyze-tight .section-hint {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 960px) {
+  .analyze-block.app-analyze-tight .section-label,
+  .analyze-block.app-analyze-tight .section-hint {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .analyze-block.app-analyze-tight .form-row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .analyze-block.app-analyze-tight .consulta-extra,
+  .analyze-block.app-analyze-tight .sync-line,
+  .analyze-block.app-analyze-tight .chips-row {
+    justify-content: flex-start;
+  }
+
+  .analyze-block.app-analyze-tight .sync-line {
+    text-align: left;
+  }
+}
+
+.edu-strip {
+  margin-bottom: 14px;
+}
+
+.edu-strip-title {
+  margin: 0 0 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.edu-strip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .edu-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .edu-strip-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
+.edu-strip-card {
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid var(--line-strong);
+  padding-left: 12px;
+}
+
+.edu-strip-card-title {
+  margin: 0 0 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.edu-strip-card p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.main.main--app .live-block {
+  margin-bottom: 14px;
+}
+
+.main.main--app .chart-block--tv {
+  margin-bottom: 14px;
+}
+
+.main.main--app .layout-split {
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.main.main--app .aside-sticky {
+  gap: 12px;
+  top: 68px;
 }

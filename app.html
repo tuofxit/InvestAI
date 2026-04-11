@@ -17,7 +17,7 @@
       <div class="header-brand-nav">
         <a class="logo" href="index.html">InvestIA</a>
         <nav class="site-nav" aria-label="Principal">
-          <a class="site-nav-link" href="index.html">Início</a>
+          <a class="site-nav-link" href="index.html#inicio-landing">Início</a>
           <a class="site-nav-link" href="planos.html">Planos</a>
           <a class="site-nav-link site-nav-link--current" href="app.html" aria-current="page">Aplicativo</a>
         </nav>
@@ -31,7 +31,7 @@
     </div>
   </header>
 
-  <main class="main">
+  <main class="main main--app">
     <section id="adminPanel" class="surface surface-pad admin-panel is-hidden fade-up" aria-label="Área administrador">
       <h2 class="section-label">Área administrador (demonstração)</h2>
       <p class="section-hint">Visível apenas para a conta administrativa. Tudo roda no seu navegador — não há servidor.</p>
@@ -42,13 +42,14 @@
       </div>
     </section>
 
-    <section class="hero fade-up">
-      <p class="eyebrow">Área logada · Base educativa</p>
-      <h1 class="hero-title">Consulta, mercado e gráficos</h1>
-      <p class="hero-lead">Use a busca e o universo de ativos, acompanhe cotações em tempo quase real e abra a assistente para tirar dúvidas sobre <strong>como funcionam</strong> os produtos — sem recomendação de compra ou venda.</p>
-    </section>
+    <div class="app-cluster fade-up">
+      <section class="hero app-hero-mini">
+        <p class="eyebrow">Área logada · Base educativa</p>
+        <h1 class="hero-title">Consulta, mercado e gráficos</h1>
+        <p class="hero-lead">Busque ativos, veja o painel de risco e o mercado. Use a <strong>IA</strong> (canto) para conceitos — sem recomendação de compra ou venda.</p>
+      </section>
 
-    <section class="surface surface-pad analyze-block fade-up fade-up-delay-1">
+      <section class="surface surface-pad analyze-block app-analyze-tight fade-up-delay-1">
       <h2 class="section-label">Consulta</h2>
       <p class="section-hint">Busque por nome ou ticker. Dica: sem acentos costuma funcionar melhor.</p>
       <div class="form-row">
@@ -68,6 +69,29 @@
       </div>
       <p id="syncStatus" class="sync-line">— · Busca manual</p>
       <div class="chips-row" id="suggestions"></div>
+    </section>
+    </div>
+
+    <section class="surface surface-pad edu-strip fade-up" aria-label="Dicas educativas rápidas">
+      <h2 class="edu-strip-title">Antes de analisar um ativo</h2>
+      <div class="edu-strip-grid">
+        <article class="edu-strip-card">
+          <h3 class="edu-strip-card-title">Perfil e prazo</h3>
+          <p>Quanto mais curto o objetivo, mais sentido em liquidez e previsibilidade. Quem pode esperar anos costuma tolerar mais oscilação.</p>
+        </article>
+        <article class="edu-strip-card">
+          <h3 class="edu-strip-card-title">O que é “risco” aqui</h3>
+          <p>O gráfico <strong>Risco × perfil</strong> é didático: mostra intensidade relativa, não preço de mercado nem ordem de compra.</p>
+        </article>
+        <article class="edu-strip-card">
+          <h3 class="edu-strip-card-title">Mercado ao vivo</h3>
+          <p>Cotações são públicas e aproximadas; use para entender fluxo e variáveis, não como único critério de decisão.</p>
+        </article>
+        <article class="edu-strip-card">
+          <h3 class="edu-strip-card-title">Assistente</h3>
+          <p>Pergunte “o que é CDB?” ou “como funciona FII?”. Ela explica mecanismos e tributação em geral — não escolhe por você.</p>
+        </article>
+      </div>
     </section>
 
     <section class="surface surface-pad chart-block chart-block--tv fade-up fade-up-delay-2">
